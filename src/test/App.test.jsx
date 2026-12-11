@@ -49,8 +49,15 @@ describe('SHEILD Frontend — Anonymous Session & 5-Minute Safety Check-in', () 
     );
 
     expect(screen.getByText('SHEILD')).toBeInTheDocument();
+    const passwordInput = screen.getByLabelText('Password');
+    expect(passwordInput).toHaveAttribute('type', 'password');
+    fireEvent.click(screen.getByRole('button', { name: /Show password/i }));
+    expect(passwordInput).toHaveAttribute('type', 'text');
+    fireEvent.click(screen.getByRole('button', { name: /Hide password/i }));
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
     fireEvent.change(screen.getByLabelText(/Username/i), { target: { value: 'test-user' } });
-    fireEvent.change(screen.getByLabelText(/Password/i), { target: { value: 'TestPassword!1' } });
+    fireEvent.change(passwordInput, { target: { value: 'TestPassword!1' } });
     fireEvent.click(screen.getByRole('button', { name: /Sign In to Dashboard/i }));
 
     await waitFor(() => {
